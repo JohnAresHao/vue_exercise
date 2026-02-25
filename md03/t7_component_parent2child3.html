@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="app">
+    <div>{{pmsg}}</div>
+    <menu-item :pstr="pstr_val" :pnum="pnum_val" :pbool="pbool_val" :parray="parray_val" :pobj="pobj_val"></menu-item>
+</div>
+
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript">
+    /*
+      父组件向子组件传值-props属性值类型
+       字符串 String
+       数值 Number
+       布尔值 Boolean
+       数组 Array
+       对象 Object
+    */
+
+    Vue.component('menu-item', {
+        props: ['pstr','pnum','pbool','parray','pobj'],
+        //模板字符串用反引号
+        template:`
+          <div>
+            <div>{{pstr}}</div>
+            <div>{{11+pnum}}</div>
+            <div>{{typeof pbool}}</div>
+            <ul>
+              <li :key="index" v-for="(item,index) in parray">{{item}}</li>
+            </ul>
+            <div>
+              <span>{{pobj.name}}</span>
+              <span>{{pobj.age}}</span>
+            </div>
+          </div>
+        `
+    });
+
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            pmsg: 'parent content',
+            pstr_val: 'hello',
+            pnum_val: 12,
+            pbool_val: true,
+            parray_val: ['apple','banana','orange'],
+            pobj_val: {
+                name: 'lisi',
+                age: 14
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

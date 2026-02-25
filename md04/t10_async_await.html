@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div>async await用法</div>
+<script type="text/javascript" src="js/axios.js"></script>
+<script type="text/javascript">
+    /*
+       async/await 处理异步操作：
+       async函数返回一个Promise实例对象
+       await后面可以直接跟一个 Promise实例对象
+    */
+    axios.defaults.baseURL = 'http://localhost:3000';
+    // axios.get('adata').then(function (ret) {
+    //     console.log(ret.data);
+    // });
+
+    // async function queryData() {
+    //     var ret = await axios.get('adata');
+    //     return ret.data;
+    // }
+    async function queryData() {
+        var ret = await new Promise(function (resolve, reject) {
+            setTimeout(function () {
+                resolve('haha');
+            }, 1000)
+        });
+        return ret;//返回异步处理的结果
+    }
+
+    queryData().then(function (data) {
+        console.log(data);
+    });
+
+
+    //async await处理多个异步任务
+    async function queryData2() {
+        var info = await axios.get('async1');
+        var ret = await axios.get('async2?info='+info.data);//input hello to get world, otherwise error
+        return ret.data;
+    }
+    queryData2().then(function (data) {
+        console.log(data);
+    });
+
+
+
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+const express = require('express');
+const path = require('path');
+const router = require('./router.js');
+const bodyParser = require('body-parser');
+const app = express();
+
+// 启动静态资源服务
+app.use(express.static('public'));
+
+// 处理请求参数
+app.use(bodyParser.urlencoded({
+    extended: false
+}));
+app.use(bodyParser.json());
+
+// 设置允许跨域访问该服务
+app.all('*', function (req, res, next) {
+    res.header("Access-Control-Allow-Origin", "*");
+    res.header('Access-Control-Allow-Methods', 'PUT, GET, POST, DELETE, OPTIONS');
+    res.header("Access-Control-Allow-Headers", "X-Requested-With,Content-Type");
+    next();
+});
+
+// 配置路由
+app.use(router);
+// 监听端口
+app.listen(3000,() => {
+    console.log('Server started on port 3000!');
+});
+
+//运行时需要先删除node_modules, 然后执行npm install, 并修复npm audit fix --force

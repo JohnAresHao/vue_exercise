@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div>Promise实例方法</div>
+
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript">
+    /*
+      Promise常用API-实例方法
+      .then()得到异步任务正确的结果
+      .catch()获取异常信息
+      .finally()成功与否都会执行
+    */
+    function foo() {
+        return new Promise(function (resolve, reject) {
+            setTimeout(function () {
+                resolve(123);
+                //reject('error')
+            }, 100);
+        });
+    }
+
+    /*foo()
+        .then(function (data) {
+            console.log(data);
+        })
+        .catch(function (err) {
+            console.log(err);
+        })
+        .finally(function () {
+            console.log('done');
+        });*/
+    //以下写法和上面是等效的
+    foo()
+        .then(function (data) {
+            console.log(data);
+        }, function (err) {
+            console.log(err);
+        })
+        .finally(function () {
+            console.log('done');
+        });
+
+</script>
+</body>
+</html>

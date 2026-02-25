@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .active {
+            border: 1px solid red;
+            width: 100px;
+            height: 100px;
+        }
+        .error {
+            background-color: orange;
+        }
+        .test {
+            color: blue;
+        }
+        .base {
+            font-size: 24px;
+        }
+
+    </style>
+</head>
+<body>
+<div id="app">
+    <div v-bind:class="[activeClass, errorClass, {test: isTest}]">测试样式</div>
+    <div v-bind:class="arrClasses">arr</div>
+    <div v-bind:class="objClasses">obj</div>
+    <div class="base" v-bind:class="objClasses">default</div>
+    <button v-on:click="handle">切换</button>
+</div>
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript">
+    /*
+       样式绑定相关语法细节：
+       1、对象绑定和数组绑定可以结合使用
+       2、class绑定的值可以简化操作
+       3、默认的class如何处理？默认的class会保留
+     */
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            activeClass: 'active',
+            errorClass: 'error',
+            isTest: true,
+            arrClasses: ['active', 'error'],
+            objClasses: {
+                active: true,
+                error: true,
+            }
+        },
+        methods: {
+            handle: function () {
+                this.isTest = false;//取消字体变蓝
+                this.objClasses.error = false;//取消obj中error样式
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

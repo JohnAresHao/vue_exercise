@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        .current {
+            color: orange;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <fruit-list :list="flist">
+        <!--通过插槽子组件传递过来的属性，就是在父组件获取子组件中的数据，然后进行加工处理，slotProps为自定定义名称-->
+        <template slot-scope="slotProps">
+            <strong v-if="slotProps.info.id==2" class="current">{{slotProps.info.name}}</strong>
+            <span v-else>{{slotProps.info.name}}</span>
+        </template>
+
+    </fruit-list>
+</div>
+
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript">
+    /*
+       作用域插槽
+    */
+
+    Vue.component('fruit-list', {
+        props: ['list'],
+        template: `
+            <ul>
+                <li :key="item.id" v-for="item in list">
+                    <!--子组件的插槽的定义 info为自定义名称-->
+                  <slot :info="item">{{item.name}}</slot>
+                </li>
+            </ul>
+        `
+    });
+
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            flist: [{
+                id: 1,
+                name: 'apple'
+            },{
+                id: 2,
+                name: 'banana'
+            },{
+                id: 3,
+                name: 'orange'
+            }]
+        }
+    });
+
+</script>
+
+</body>
+</html>

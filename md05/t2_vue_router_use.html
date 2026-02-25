@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script type="text/javascript" src="js/vue_2.5.22.js"></script>
+    <script type="text/javascript" src="js/vue-router_3.0.2.js"></script>
+</head>
+<body>
+<div id="app">
+    <router-link to="/user">User</router-link>
+    <router-link to="/register">Register</router-link>
+    <!-- 路由占位符 -->
+    <router-view></router-view>
+</div>
+
+<script type="text/javascript">
+    const User = {
+        template: '<h1>User Component</h1>'
+    }
+    const Register = {
+        //采用模板字符串，建立子路由链接和占位符
+        template: `
+            <div>
+                <h1>Register Component</h1>
+                <router-link to="/register/tab1">Tab1</router-link>
+                <router-link to="/register/tab2">Tab2</router-link>
+                <router-view></router-view>
+            </div>
+        `
+    }
+    const Tab1 = {
+        template: '<h3>Tab1 component</h3>'
+    }
+    const Tab2 = {
+        template: '<h3>Tab2 component</h3>'
+    }
+    // 创建路由实例对象
+    const router = new VueRouter({
+        // 所有的路由规则
+        routes: [
+            //路由重定向，默认指向user
+            {path: '/', redirect: '/user'},
+            {path: '/user', component: User},
+            // children 数组表示子路由规则
+            {path: '/register', component: Register, children: [
+                    {path: '/register/tab1', component: Tab1},
+                    {path: '/register/tab2', component: Tab2}]
+            }
+        ]
+    });
+
+
+    // 创建 vm 实例对象
+    const vm = new Vue({
+        // 指定控制的区域
+        el: '#app',
+        data: {},
+        // 挂载路由实例对象
+        //router: router
+        router
+
+    });
+</script>
+</body>
+</html>

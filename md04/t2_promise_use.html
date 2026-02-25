@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript">
+    /*
+      Promise基本使用
+     */
+    //console.log(typeof Promise);//function
+    //console.dir(Promise);
+
+    var p = new Promise(function (resolve, reject) {
+        // 这里用于实现异步任务
+        setTimeout(function () {
+            //var flag = true;
+            var flag = false;
+            if(flag) {
+                //正常情况
+                resolve('hello');
+            }else{
+                reject("error!");
+            }
+        }, 100);
+    });
+    p.then(function (data) {//ok info
+        console.log(data);
+    }, function (err) {//error info
+        console.log(err);
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="app">
+    <div>Parent Component</div>
+    <div>
+        <button @click="handle">销毁事件</button>
+    </div>
+    <test-tom></test-tom>
+    <test-jerry></test-jerry>
+
+</div>
+
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript">
+    /*
+      兄弟组件之间数据传递
+    */
+    // 提供事件中心
+    var hub = new Vue();
+    //自定义组件1
+    Vue.component('test-tom', {
+        data: function() {
+            return {
+                num: 0
+            }
+        },
+        template: `
+          <div>
+            <div>Tom: {{num}}</div>
+            <div>
+              <button @click="handle">点击1</button>
+            </div>
+          </div>
+        `,
+        methods: {
+            handle: function() {
+                hub.$emit('jerry-event', 2);
+            }
+        },
+        mounted: function() {
+            //监听事件
+            hub.$on('tom-event', (val) => {
+                this.num += val;
+            });
+        }
+    });
+    //自定义组件2
+    Vue.component('test-jerry', {
+        data: function() {
+            return {
+                num: 0
+            }
+        },
+        template: `
+          <div>
+            <div>Jerry: {{num}}</div>
+            <div>
+              <button @click="handle">点击2</button>
+            </div>
+          </div>
+        `,
+        methods: {
+            handle: function() {
+                //触发兄弟组件的事件
+                hub.$emit('tom-event', 1);
+            }
+        },
+        mounted: function() {
+            //监听事件
+            hub.$on('jerry-event', (val) => {
+                this.num += val;
+            });
+        }
+    });
+
+    var vm = new Vue({
+        el: '#app',
+        data: {
+
+        },
+        methods: {
+            handle: function() {
+                //销毁事件
+                hub.$off('tom-event');
+                hub.$off('jerry-event');
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

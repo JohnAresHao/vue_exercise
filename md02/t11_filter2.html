@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="app">
+    <div>{{date | format('yyyy-MM-dd hh:mm:ss')}}</div>
+</div>
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript" src="js/time.js"></script>
+<script type="text/javascript">
+    /*
+     过滤器案例：格式化日期
+    */
+    /*Vue.filter('format', function(value, arg){
+        //console.log(value);
+        if(arg == 'yyyy-MM-dd') {
+            var ret = '';
+            ret += value.getFullYear() + '-' + (value.getMonth()+1) + '-' + value.getDate();
+            return ret;
+        }
+        return value;
+    });*/
+    Vue.filter('format', function(value, arg) {
+        console.log(value);
+        return dateFormat(value, arg);//调用外部封装的工具函数
+    });
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            date: new Date()
+        },
+        filters: {
+            upper: function (val) {//局部过滤器
+                return val.charAt(0).toUpperCase() + val.slice(1);
+            }
+        }
+    });
+</script>
+</body>
+</html>

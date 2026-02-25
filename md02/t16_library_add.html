@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Manage</title>
+    <style type="text/css">
+        .grid {
+            margin: auto;
+            width: 520px;
+            text-align: center;
+        }
+        .grid table {
+            border-top: 1px solid #C2D89A;
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .grid table th {
+            background-color: orange;
+        }
+        .grid table tr,td {
+            padding: 10px;
+            border: 1px dashed orange;
+            height: 30px;
+            line-height: 30px;
+        }
+        .grid .book {
+            padding-bottom: 10px;
+            padding-top: 5px;
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="grid">
+        <div>
+            <h1>图书管理</h1>
+            <div class="book">
+                <label for="id">编号:</label>
+                <input type="text" id="id" v-model="id" />
+                <label for="name">名称:</label>
+                <input type="text" id="name" v-model="name" />
+                <button @click="handle">提交</button>
+            </div>
+        </div>
+        <table>
+            <thead>
+            <tr>
+                <th>编号</th>
+                <th>名称</th>
+                <th>时间</th>
+                <th>操作</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr :key="item.id" v-for="item in books">
+                <td>{{item.id}}</td>
+                <td>{{item.name}}</td>
+                <td>{{item.date}}</td>
+                <td>
+                    <a href="" @click.prevent>修改</a>
+                    <span> | </span>
+                    <a href="" @click.prevent>删除</a>
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript">
+    /*
+       实现表单的静态效果
+      添加图书表单域数据绑定
+      添加按钮事件绑定
+      实现添加业务逻辑
+    */
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            id: '',
+            name: '',
+            books: [{
+                id: 1,
+                name: '三国演义',
+                date: ''
+            }, {
+                id: 2,
+                name: '水浒传',
+                date: ''
+            }, {
+                id: 3,
+                name: '西游记',
+                date: ''
+            }, {
+                id: 4,
+                name: '红楼梦',
+                date: ''
+            }]
+        },
+        methods: {
+            handle:function () {
+                //添加图书
+                var book = {};
+                book.id = this.id;
+                book.name = this.name;
+                book.date = '';
+                this.books.push(book);
+                //清空表单
+                this.id = '';
+                this.name = '';
+            }
+        }
+    });
+</script>
+</body>
+</html>

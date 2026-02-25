@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div>then参数中的函数返回值</div>
+
+<script type="text/javascript" src="js/jquery.js"></script>
+<script type="text/javascript">
+    /*
+      then参数中的函数返回值
+      1.返回Promise示例对象
+      返回的该示例对象会调用下一个then
+      2.返回普通值
+      返回的普通值会直接传递给下一个then，通过then参数中的函数的参数接受该值
+    */
+
+    function queryData(url) {
+        var p = new Promise(function (resolve, reject) {
+            var xhr = new XMLHttpRequest();
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState != 4) return;
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    // 处理正常的情况
+                    resolve(xhr.responseText);
+                } else {
+                    // 处理异常情况
+                    reject('Server Error');
+                }
+            };
+            xhr.open('GET', url);
+            xhr.send(null);
+        });
+        return p;
+    }
+
+    queryData('http://localhost:3000/data')
+        .then(data => {
+            console.log(data);
+            return queryData('http://localhost:3000/data1');
+        })
+        .then(function (data) {
+            //console.log(data);//Hello Tom!
+            return new Promise(function (resolve, reject) {
+                setTimeout(function () {
+                    resolve(123);
+                }, 1000);
+            });
+        })
+        .then(function (data) {
+            //console.log(data);//123
+            return 'hello';
+        })
+        .then(function (data) {
+            console.log(data);
+        })
+</script>
+</body>
+</html>

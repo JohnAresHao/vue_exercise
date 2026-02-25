@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="app">
+    <div :style="{fontSize: fontSize+'px'}">{{pmsg}}</div>
+    <menu-item :parray="parray" @enlarge-text="handle($event)"></menu-item>
+</div>
+
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript">
+    /*
+      子组件向父组件传值-携带参数
+    */
+
+    Vue.component('menu-item', {
+        props:['parray'],
+        template:`
+          <div>
+            <ul>
+              <li :key="index" v-for="(item,index) in parray">{{item}}</li>
+            </ul>
+            <button @click="$emit('enlarge-text', 5)">扩大字体1</button>
+            <button @click="$emit('enlarge-text', 10)">扩大字体2</button>
+          </div>
+        `
+    });
+
+
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            pmsg: 'parent content',
+            parray: ['apple','banana','orange'],
+            fontSize: 10
+        },
+        methods: {
+            handle: function(val) {
+                //扩大字体大小
+                this.fontSize += val;
+            }
+        }
+    });
+</script>
+
+</body>
+</html>

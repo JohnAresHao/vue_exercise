@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div>axios API使用方法</div>
+
+<script type="text/javascript" src="js/axios.js"></script>
+<script type="text/javascript">
+    /*
+        基于Promise用于浏览器和node.js的http客户端
+    */
+
+    //基本用法
+    // axios.get('http://localhost:3000/adata')
+    //     .then(function (ret) {
+    //         //console.log(ret);
+    //         // 注意data属性是固定的用法，用于获取后台的实际数据
+    //         console.log(ret.data);
+    //     });
+
+    // axios get请求传参
+    // axios.get('http://localhost:3000/axios?id=123')
+    //     .then(function (ret) {
+    //         console.log(ret.data);
+    //     });
+    // axios get (Restful) 传递参数
+    // axios.get('http://localhost:3000/axios/123')
+    //     .then(function (ret) {
+    //         console.log(ret.data);
+    //     });
+    //axios get通过params选项传递参数(可以多个参数较方便)
+    // axios.get('http://localhost:3000/axios', {
+    //     params: {
+    //         id: 789
+    //     }
+    // })
+    //     .then(function (ret) {
+    //         console.log(ret.data);
+    //     });
+
+    // axios delete 请求传参
+    // axios.delete('http://localhost:3000/axios',{
+    //     params: {
+    //         id: 111
+    //     }
+    // })
+    //     .then(function (ret) {
+    //         console.log(ret.data);
+    //     });
+
+    //axios post请求传参，默认传递是json数据格式
+    // axios.post('http://localhost:3000/axios',{
+    //     uname: 'lisi',
+    //     pwd: '444'
+    // }).then(function(ret) {
+    //     console.log(ret.data);
+    // });
+    //post通过URLSearchParams传递参数
+    // var params = new URLSearchParams();
+    // params.append('uname', 'zhangsan');
+    // params.append('pwd', '333');
+    // axios.post('http://localhost:3000/axios', params)
+    //     .then(ret => {
+    //         console.log(ret.data);
+    //     });
+
+    // axios put 请求传参
+    axios.put('http://localhost:3000/axios/123',{
+        uname:'wangwu',
+        pwd:'555'
+    }).then(function (ret) {
+        console.log(ret.data);
+    });
+
+</script>
+</body>
+</html>

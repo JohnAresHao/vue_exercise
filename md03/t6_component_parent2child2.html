@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div id="app">
+    <div>{{pmsg}}</div>
+    <menu-item :menu-title="ptitle"></menu-item>
+</div>
+
+<script type="text/javascript" src="js/vue.js"></script>
+<script type="text/javascript">
+    /*
+       父组件向子组件传值-props属性名规则
+       在props中使用驼峰形式，模板中需要使用短横线的形式
+       字符串形式的模板中没有这个限制
+     */
+
+    Vue.component('third-com', {
+        props:['testTitle'],
+        template:'<div>{{testTitle}}</div>'
+    });
+
+    Vue.component('menu-item', {
+        props:['menuTitle'],
+        template:'<div>{{menuTitle}}<third-com testTitle="hello"></third-com></div>'
+    });
+
+
+    var vm = new Vue({
+        el: '#app',
+        data: {
+            pmsg: 'parent content',
+            ptitle: 'dynamic binding property'//测试向下传值的字符串数据
+        }
+    });
+</script>
+
+</body>
+</html>
