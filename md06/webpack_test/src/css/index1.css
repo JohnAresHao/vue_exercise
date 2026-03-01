@@ -1,0 +1,12 @@
+li {
+    list-style: none;
+}
+::placeholder {
+    color: red;
+}
+
+#box {
+    width: 585px;
+    height: 340px;
+    background: url("../imgages/bg.jpg");
+}

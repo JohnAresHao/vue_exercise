@@ -20,3 +20,11 @@
 ## md05. Vue前端路由
 * Vue Router基本使用、路由重定向、嵌套路由、动态路由匹配、命名路由、编程式导航等
 * 案例：后台管理路由
+
+## md06. 前端工程化webpack与vue-cli
+* 案例1：创建列表隔行变色: 创建项目、安装和配置webpack、webpack中的加载器
+* 案例2/3：使用vue-cli cmd或ui创建vue项目，并安装依赖和插件，使用其组件相关
+
+## md07. Vuex相关使用
+* 案例1：加减计数器实现，state、mutations、actions、getters等核心概念的用法
+* 案例2：今日任务列表Todo实现，查改删统计相关数据记录并同步显示
